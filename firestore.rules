@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verifications collection
+    match /verifications/{verificationId} {
+      // Users can create their own verifications
+      allow create: if isAuthenticated() &&
+                      request.resource.data.userId == request.auth.uid;
+
+      // Users can read their own verifications
+      allow read: if isAuthenticated() &&
+                    resource.data.userId == request.auth.uid;
+
+      // Users can update their own verifications (for retry, etc.)
+      allow update: if isAuthenticated() &&
+                      resource.data.userId == request.auth.uid;
+
+      // Cloud Functions can read and write all verifications
+      // (authenticated as Firebase Admin SDK)
+      allow read, write: if request.auth.token.admin == true;
+    }
+
+    // Review actions collection (audit log)
+    match /reviewActions/{actionId} {
+      // Only admins can write review actions
+      allow create: if isAuthenticated() &&
+                      request.auth.token.admin == true;
+
+      // Admins can read all review actions
+      allow read: if isAuthenticated() &&
+                    request.auth.token.admin == true;
+
+      // No updates or deletes (immutable audit log)
+      allow update, delete: if false;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

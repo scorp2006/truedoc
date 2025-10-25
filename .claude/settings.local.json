@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: TrueDoc AI Document Verification System\n\n- Complete React frontend with modern UI\n- Document upload with client-side quality checks\n- Real-time verification status tracking\n- Admin review dashboard\n- Firebase Cloud Functions for AI verification pipeline\n- OCR, data validation, fraud detection, face matching\n- Privacy-first architecture with auto-image deletion\n- Firestore and Storage security rules\n- Fully responsive design\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
